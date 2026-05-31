@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ella Stephens</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #243459;
+    --cream: #f8f5f0;
+    --sand: #e8e0d5;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --text: #2c2c2c;
+    --text-muted: #6b6b6b;
+    --uva-blue: #232D4B;
+    --uva-orange: #E57200;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(248, 245, 240, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+  }
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -120px; left: -80px;
+    width: 400px; height: 400px;
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 50%;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border: 1px solid rgba(201,169,110,0.1);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: rgba(248,245,240,0.65);
+    max-width: 380px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    background: rgba(201,169,110,0.08);
+  }
+
+  .hero-right {
+    background: var(--sand);
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem 4rem;
+    position: relative;
+  }
+  .hero-right-content {
+    border-left: 2px solid var(--gold);
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+  }
+  .stat-row { display: flex; gap: 3rem; margin-top: 2rem; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  .uva-badge {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--uva-blue);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  .uva-badge span { color: var(--uva-orange); font-weight: 600; }
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5rem; }
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+  .skills-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .skill-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sand);
+  }
+  .skill-name { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.05em; }
+  .skill-bar { width: 120px; height: 2px; background: var(--sand); border-radius: 2px; }
+  .skill-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+
+  .edu-cards { display: flex; flex-direction: column; gap: 1.25rem; }
+  .edu-card {
+    padding: 1.5rem;
+    border: 1px solid var(--sand);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+  }
+  .edu-card-school { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .edu-card-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); }
+  .edu-card-detail { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-grid { display: grid; gap: 1.5rem; }
+  .project-card {
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: start; gap: 2rem;
+    padding: 2rem 2.5rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--sand);
+    transition: box-shadow 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .project-card:hover {
+    box-shadow: 0 12px 40px rgba(26,39,68,0.1);
+    transform: translateY(-2px);
+  }
+  .project-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1;
+    min-width: 80px;
+  }
+  .project-body {}
+  .project-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--navy);
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 600px;
+  }
+  .project-badges { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .badge-gold { background: var(--gold-light); color: var(--navy); }
+  .badge-navy { background: var(--navy); color: var(--cream); }
+  .badge-orange { background: rgba(229,114,0,0.15); color: var(--uva-orange); }
+
+  /* Featured project */
+  .project-card.featured {
+    grid-template-columns: 1fr;
+    background: var(--navy);
+    color: var(--cream);
+    border-color: transparent;
+  }
+  .project-card.featured .project-year { color: rgba(248,245,240,0.12); font-size: 4rem; }
+  .project-card.featured .project-tag { background: var(--gold); color: var(--navy); }
+  .project-card.featured .project-title { color: var(--cream); }
+  .project-card.featured .project-desc { color: rgba(248,245,240,0.7); }
+  .featured-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: start; }
+
+  /* ── SKILLS ── */
+  #skills-section { background: var(--navy); color: var(--cream); }
+  #skills-section .section-title { color: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-card {
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+  }
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .skill-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: 100px;
+    color: rgba(248,245,240,0.65);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: white; }
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item {
+    display: grid; grid-template-columns: 160px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--sand);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-period {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-top: 0.25rem;
+  }
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .exp-org {
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy);
+    text-align: center;
+    padding: 7rem 5rem;
+  }
+  #contact .section-label { display: block; margin-bottom: 0.75rem; }
+  #contact .section-title { color: var(--cream); margin-bottom: 1.5rem; }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: rgba(248,245,240,0.55);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .contact-link:hover, .contact-link.primary {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111a2e;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: rgba(248,245,240,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOFFITT BADGE ── */
+  .moffitt-divider {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .moffitt-divider-line { flex: 1; height: 1px; background: var(--sand); }
+  .moffitt-divider-label {
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); white-space: nowrap;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 100px;
+  }
+
+  /* ── EVIDENCE PANEL ── */
+  .evidence-toggle {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    background: none; border: 1px solid rgba(201,169,110,0.35);
+    border-radius: 100px; padding: 0.35rem 0.9rem;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .evidence-toggle:hover { background: rgba(201,169,110,0.1); }
+  .evidence-toggle .arrow { transition: transform 0.3s; display: inline-block; }
+  .evidence-toggle.open .arrow { transform: rotate(180deg); }
+
+  .evidence-panel {
+    display: none;
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    background: var(--cream);
+    border-radius: 10px;
+    border: 1px solid var(--sand);
+  }
+  .evidence-panel.open { display: block; }
+
+  .evidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+  .evidence-stat {
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--sand);
+  }
+  .evidence-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300;
+    color: var(--navy); line-height: 1;
+  }
+  .evidence-stat-label {
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  .evidence-findings { display: flex; flex-direction: column; gap: 0.6rem; }
+  .finding-row {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    font-size: 0.82rem; line-height: 1.6; color: var(--text-muted);
+  }
+  .finding-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 0.45rem;
+  }
+  .evidence-methods {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid var(--sand);
+  }
+  .method-tag {
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--navy);
+    background: var(--sand); border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* Featured evidence panel dark theme */
+  .project-card.featured .evidence-panel {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.1);
+  }
+  .project-card.featured .evidence-stat {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.08);
+  }
+  .project-card.featured .evidence-stat-num { color: var(--gold-light); }
+  .project-card.featured .evidence-stat-label { color: rgba(248,245,240,0.45); }
+  .project-card.featured .finding-row { color: rgba(248,245,240,0.65); }
+  .project-card.featured .finding-dot { background: var(--gold); }
+  .project-card.featured .evidence-methods { border-top-color: rgba(255,255,255,0.1); }
+  .project-card.featured .method-tag {
+    background: rgba(255,255,255,0.08); color: var(--gold-light);
+  }
+  .project-card.featured .evidence-toggle { color: var(--gold-light); border-color: rgba(201,169,110,0.4); }
+  .project-card.featured .evidence-toggle:hover { background: rgba(201,169,110,0.12); }
+
+  @media (max-width: 900px) {
+    .evidence-grid { grid-template-columns: 1fr 1fr; }
+  }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 6rem 2.5rem 3rem; }
+    .hero-right { padding: 2.5rem; }
+    section { padding: 4rem 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-year { font-size: 2rem; }
+    .featured-inner { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Ella Stephens</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Research</a></li>
+    <li><a href="#skills-section">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Science Researcher · Incoming UVA · Class of 2030</p>
+    <h1 class="hero-name">Ella<br><em>Stephens</em></h1>
+    <p class="hero-desc">
+      Four years of independent science research at Pelham Memorial High School, focusing on mental health treatment and oncology. Passionate about bridging the gap between research and real-world clinical impact.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">Anxiety Research</span>
+      <span class="chip">Oncology</span>
+      <span class="chip">Pre-Med</span>
+      <span class="chip">Human Biology</span>
+      <span class="chip">Moffitt Cancer Center</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-content">
+      <div class="uva-badge">University of Virginia &nbsp;<span>· Class of 2030</span></div>
+      <p class="hero-quote">"My science research journey was filled with sleepless nights and countless edits — but through all of it, I've grown not just as a student, but as a thinker, a problem-solver, and a person."</p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Years of Research</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.0</span>
+          <span class="stat-label">GPA (Unweighted)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1st</span>
+          <span class="stat-label">Behavioral Science</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label fade-up">About</p>
+  <h2 class="section-title fade-up">A researcher driven<br>by curiosity & care.</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        I'm a graduating senior at <strong>Pelham Memorial High School</strong> (June 2026) heading to the <strong>University of Virginia</strong> as a Human Biology major on the Pre-Med track. For the past four years, I've been part of Pelham's Science Research program — one of the most formative experiences of my life.
+      </p>
+      <p>
+        My research has centered on <strong>mental health in youth</strong> — specifically anxiety disorders — and expanded into <strong>clinical oncology</strong> through a research internship at the <strong>Moffitt Cancer Center</strong> in Tampa, FL, where I worked on a pending publication studying anti-inflammatory dietary interventions in pancreatic cancer patients.
+      </p>
+      <p>
+        Outside the lab, I'm a <strong>varsity volleyball starter</strong>, class vice president, section leader in concert and chamber chorus, and a head stage manager at Pelham Children's Theater. I believe research is only meaningful when it connects to people — and I carry that belief into everything I do.
+      </p>
+    </div>
+    <div class="fade-up">
+      <div class="edu-cards">
+        <div class="edu-card">
+          <p class="edu-card-school">University of Virginia · 2026–2030</p>
+          <p class="edu-card-degree">B.S. Human Biology — Pre-Med</p>
+          <p class="edu-card-detail">Charlottesville, VA · Class of 2030</p>
+        </div>
+        <div class="edu-card">
+          <p class="edu-card-school">Pelham Memorial High School · 2022–2026</p>
+          <p class="edu-card-degree">High Honors — 4.0 GPA</p>
+          <p class="edu-card-detail">Weighted GPA: 100.6 · APs: 5+ · Dual Enrollment: 2 courses</p>
+        </div>
+      </div>
+      <div class="skills-list" style="margin-top:2.5rem;">
+        <div class="skill-item">
+          <span class="skill-name">Research & Literature Review</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Scientific Writing & Presentations</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Statistical Analysis</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Microsoft Excel / Data Organization</span>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label fade-up">Research</p>
+  <h2 class="section-title fade-up">Four years of<br>original inquiry.</h2>
+
+  <div class="projects-grid">
+
+    <!-- MOFFITT SENIOR YEAR DIVIDER -->
+    <div class="moffitt-divider fade-up">
+      <div class="moffitt-divider-line"></div>
+      <span class="moffitt-divider-label">Moffitt Cancer Center · Senior Year</span>
+      <div class="moffitt-divider-line"></div>
+    </div>
+
+    <!-- FEATURED: MONITOR -->
+    <div class="project-card featured fade-up">
+      <div class="featured-inner">
+        <div class="project-year">2025</div>
+        <div class="project-body">
+          <span class="project-tag">🏆 Pending Publication · Moffitt Cancer Center</span>
+          <h3 class="project-title">Evaluating the Feasibility & Acceptability of the MONITOR Intervention in Pancreatic Cancer Patients</h3>
+          <p class="project-desc">
+            Conducted at the Moffitt Cancer Center under Drs. Sylvia Crowder, Ellie Hu, and Lisa Gudenkauf. Evaluated a 12-week anti-inflammatory dietary coaching program (MONITOR) in patients with borderline resectable or locally advanced pancreatic cancer undergoing neoadjuvant therapy. Analyzed a 42-item survey assessing satisfaction, usability, timing, and adherence. Results showed a mean usability score of 78.08, indicating good-to-excellent acceptability. Findings support a larger RCT.
+          </p>
+          <button class="evidence-toggle"><span class="toggle-text">View Research Evidence</span> <span class="arrow">▾</span></button>
+          <div class="evidence-panel">
+            <div class="evidence-grid">
+              <div class="evidence-stat">
+                <div class="evidence-stat-num">78.08</div>
+                <div class="evidence-stat-label">Mean Usability Score (good–excellent)</div>
+              </div>
+              <div class="evidence-stat">
+                <div class="evidence-stat-num">12 wk</div>
+                <div class="evidence-stat-label">Anti-inflammatory dietary coaching program</div>
+              </div>
+              <div class="evidence-stat">
+                <div class="evidence-stat-num">42</div>
+                <div class="evidence-stat-label">Survey items analyzed across domains</div>
+              </div>
+            </div>
+            <div class="evidence-findings">
+              <div class="finding-row"><span class="finding-dot"></span>Feasibility and acceptability study of the MONITOR dietary intervention for borderline resectable or locally advanced pancreatic cancer patients undergoing neoadjuvant therapy</div>
+              <div class="finding-row"><span class="finding-dot"></span>Survey assessed satisfaction, usability, timing, and dietary adherence across the 12-week coaching period</div>
+              <div class="finding-row"><span class="finding-dot"></span>Usability score of 78.08 met threshold for good-to-excellent acceptability; findings support advancement to a larger randomized controlled trial</div>
+              <div class="finding-row"><span class="finding-dot"></span>Collaborators: Drs. Sylvia Crowder, Ellie Hu, and Lisa Gudenkauf — Moffitt Cancer Center, Tampa, FL</div>
+            </div>
+            <div class="evidence-methods">
+              <span class="method-tag">Survey Analysis</span>
+              <span class="method-tag">Usability Scoring</span>
+              <span class="method-tag">Feasibility Study</span>
+              <span class="method-tag">Dietary Intervention</span>
+              <span class="method-tag">Pancreatic Cancer</span>
+              <span class="method-tag">Neoadjuvant Therapy</span>
+              <span class="method-tag">Excel / Statistical Analysis</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-badges">
+          <span class="badge badge-gold">Pending Publication</span>
+          <span class="badge badge-navy">WESEF 2026 Presenter</span>
+          <span class="badge badge-orange">Regeneron STS 2025</span>
+          <span class="badge badge-gold">Somers SF · 1st Place</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SENIOR: ONS Bladder Cancer -->
+    <div class="project-card fade-up">
+      <div class="project-year">2025</div>
+      <div class="project-body">
+        <span class="project-tag">Oncology Nursing · Senior Year · Moffitt Cancer Center</span>
+        <h3 class="project-title">Patient-Reported Outcomes in Bladder Cancer Patients — ONS Budding Project</h3>
+        <p class="project-desc">
+          An emerging secondary project conducted during the senior year internship at Moffitt Cancer Center, in collaboration with the Oncology Nursing Society (ONS). Focuses on patient-reported outcome measures in bladder cancer patients, examining quality-of-life and symptom burden indicators. Work is in early development and complements the broader patient-reported outcomes research trajectory established through the MONITOR and HEC anxiety studies.
+        </p>
+        <button class="evidence-toggle"><span class="toggle-text">View Research Evidence</span> <span class="arrow">▾</span></button>
+        <div class="evidence-panel">
+          <div class="evidence-findings">
+            <div class="finding-row"><span class="finding-dot"></span>Budding project within the Oncology Nursing Society (ONS) framework, examining patient-reported outcomes (PROs) in bladder cancer patients at Moffitt Cancer Center</div>
+            <div class="finding-row"><span class="finding-dot"></span>Focuses on quality-of-life indicators and symptom burden measures relevant to this underrepresented cancer population</div>
+            <div class="finding-row"><span class="finding-dot"></span>Builds directly on PRO methodology established through the MONITOR feasibility study and the HEC anxiety project, applying the same PROMIS-based assessment framework to a new oncology population</div>
+            <div class="finding-row"><span class="finding-dot"></span>Early-stage project — in development during senior year research internship (2024–2025)</div>
+          </div>
+          <div class="evidence-methods">
+            <span class="method-tag">Patient-Reported Outcomes</span>
+            <span class="method-tag">PROMIS Measures</span>
+            <span class="method-tag">Bladder Cancer</span>
+            <span class="method-tag">ONS Collaboration</span>
+            <span class="method-tag">Quality of Life</span>
+            <span class="method-tag">Symptom Burden</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-badges">
+        <span class="badge badge-navy">ONS Project</span>
+        <span class="badge badge-gold">Moffitt · Senior Year</span>
+      </div>
+    </div>
+
+    <!-- MOFFITT JUNIOR YEAR DIVIDER -->
+    <div class="moffitt-divider fade-up">
+      <div class="moffitt-divider-line"></div>
+      <span class="moffitt-divider-label">Moffitt Cancer Center · Junior Year</span>
+      <div class="moffitt-divider-line"></div>
+    </div>
+
+    <!-- JUNIOR: HEC Anxiety -->
+    <div class="project-card fade-up">
+      <div class="project-year">2024</div>
+      <div class="project-body">
+        <span class="project-tag">Clinical Oncology · Junior Year · Moffitt Cancer Center</span>
+        <h3 class="project-title">Temporal Changes in Patient-Reported Anxiety Severity in Breast Cancer Patients Undergoing Early Stages of Highly Emetogenic Chemotherapy</h3>
+        <p class="project-desc">
+          Secondary analysis of 619 breast cancer patients (ages 25–87) treated with highly emetogenic chemotherapy (HEC) at five major cancer centers (2019–2023). Used PROMIS Anxiety Short Form 4a, PROMIS Sleep Disturbance 8a, and Sleep-Related Impairment 8a to measure changes from the day of first infusion (D0) to 5 days post-infusion (D5). Contrary to hypothesis, anxiety remained stable short-term — but revealed significant associations with younger age and sleep disturbance, informing early intervention strategies.
+        </p>
+        <button class="evidence-toggle"><span class="toggle-text">View Research Evidence</span> <span class="arrow">▾</span></button>
+        <div class="evidence-panel">
+          <div class="evidence-grid">
+            <div class="evidence-stat">
+              <div class="evidence-stat-num">619</div>
+              <div class="evidence-stat-label">Breast cancer patients across 5 institutions</div>
+            </div>
+            <div class="evidence-stat">
+              <div class="evidence-stat-num">55.38</div>
+              <div class="evidence-stat-label">Mean Day 0 anxiety T-score (mild elevation)</div>
+            </div>
+            <div class="evidence-stat">
+              <div class="evidence-stat-num">r = .40</div>
+              <div class="evidence-stat-label">Sleep disturbance–anxiety correlation at Day 5 (medium effect)</div>
+            </div>
+          </div>
+          <div class="evidence-findings">
+            <div class="finding-row"><span class="finding-dot"></span><strong>Institutions:</strong> City of Hope, Moffitt Cancer Center, The Ohio State University, CU Denver, Rutgers University — data collected 2019–2023</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>Key finding:</strong> Anxiety did not significantly increase from D0 (T=55.38) to D5 (T=54.33), p &gt; .05 — contradicting H1. Possible ceiling effect, short observation window, delayed CINV impact, and ~30% missing D5 data</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>Age:</strong> Younger patients reported significantly higher anxiety at both D0 (r=−.12, p&lt;.001) and D5 (r=−.14, p&lt;.001) — small but significant effect</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>Sleep:</strong> Baseline sleep disturbance positively correlated with D0 anxiety (r=.32) and D5 anxiety (r=.40) — both medium effects. Sleep-related impairment was moderately elevated (T=62.71) vs. national average</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>Stage:</strong> Day 0 anxiety did not differ significantly by cancer stage. Stage I patients (n=210) showed slightly higher anxiety (T=56.14), possibly reflecting anticipatory anxiety at fresh diagnosis</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>COVID-19:</strong> Baseline anxiety was unexpectedly stable across 2019–2023, unaffected by the pandemic — patients' focus on personal health may have buffered broader societal stressors</div>
+            <div class="finding-row"><span class="finding-dot"></span><strong>Supervisor:</strong> Dr. Lisa Gudenkauf, Moffitt Cancer Center · IRB approved by Advarra at Moffitt</div>
+          </div>
+          <div class="evidence-methods">
+            <span class="method-tag">PROMIS Anxiety 4a</span>
+            <span class="method-tag">PROMIS Sleep 8a</span>
+            <span class="method-tag">Sleep-Related Impairment 8a</span>
+            <span class="method-tag">Pearson Correlation</span>
+            <span class="method-tag">Paired t-Tests</span>
+            <span class="method-tag">Cohen's d Effect Sizes</span>
+            <span class="method-tag">Secondary Analysis</span>
+            <span class="method-tag">Microsoft Excel</span>
+            <span class="method-tag">HEC · Breast Cancer</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-badges">
+        <span class="badge badge-gold">Moffitt Cancer Center</span>
+        <span class="badge badge-navy">Senior Symposium 2025</span>
+        <span class="badge badge-navy">Research Paper</span>
+        <span class="badge badge-navy">Poster Presented</span>
+      </div>
+    </div>
+
+    <!-- PELHAM HIGH SCHOOL YEARS DIVIDER -->
+    <div class="moffitt-divider fade-up">
+      <div class="moffitt-divider-line"></div>
+      <span class="moffitt-divider-label">Pelham Memorial High School · Sophomore & Freshman Year</span>
+      <div class="moffitt-divider-line"></div>
+    </div>
+
+    <!-- SOPHOMORE: Modified CBT -->
+    <div class="project-card fade-up">
+      <div class="project-year">2024</div>
+      <div class="project-body">
+        <span class="project-tag">Behavioral Science · Sophomore Year</span>
+        <h3 class="project-title">A Modified Method of CBT for Generalized Anxiety Disorder in 3-Year-Old Children</h3>
+        <p class="project-desc">
+          Proposed a novel therapy combining elements of Modified CBT (M-CBT), Dialectical Behavior Therapy (DBT), and Mode Deactivation Therapy (MDT) — adapted into child-friendly bibliotherapy for preschoolers with GAD. Designed a 4-phase methodology using the Preschool Anxiety Scale (PAS) across tristate area participants (NY, NJ, CT), with 15-year longitudinal follow-up. Predicted significant reduction in anxiety severity vs. talk therapy controls.
+        </p>
+      </div>
+      <div class="project-badges">
+        <span class="badge badge-gold">1st Place · Behavioral Science</span>
+        <span class="badge badge-navy">Senior Symposium</span>
+      </div>
+    </div>
+
+    <!-- SOPHOMORE: Touch Electrotherapy -->
+    <div class="project-card fade-up">
+      <div class="project-year">2023</div>
+      <div class="project-body">
+        <span class="project-tag">Product Design · Sophomore Year</span>
+        <h3 class="project-title">Touch Electrotherapy: A Portable CES Device for Anxiety Treatment</h3>
+        <p class="project-desc">
+          Designed a phone-attachable cranial electrotherapy stimulation (CES) device to address the gap in affordable, discrete anxiety treatment. Current CES devices are bulky and expensive (e.g., Alpha-Stim). The proposed circuit-powered, lithium battery device targets alpha brain wave induction (8–13 Hz) to modulate neurotransmitters and reduce anxiety. Applicable to 86.29% of the global population via smartphone compatibility.
+        </p>
+      </div>
+      <div class="project-badges">
+        <span class="badge badge-navy">Product Design</span>
+      </div>
+    </div>
+
+    <!-- FRESHMAN: Anxiety Disorders Community Study -->
+    <div class="project-card fade-up">
+      <div class="project-year">2023</div>
+      <div class="project-body">
+        <span class="project-tag">Literature Presentation · Freshman Year</span>
+        <h3 class="project-title">Prevalence and Course of Anxiety Disorders from Preschool to Adolescence: A 6-Wave Community Study</h3>
+        <p class="project-desc">
+          Presented findings from a landmark longitudinal study (Steinsbekk, Ranum & Wichstrøm) tracking anxiety disorder prevalence across 6 waves from age 4 to 14. Explored GAD, social anxiety, separation anxiety, and specific phobia using CAPA and PAPA assessments. Highlighted homotypic and heterotypic stability findings, with GAD and specific phobia showing the strongest continuity across developmental stages.
+        </p>
+      </div>
+      <div class="project-badges">
+        <span class="badge badge-navy">Symposium Presenter 2023</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills-section">
+  <p class="section-label fade-up">Skills & Expertise</p>
+  <h2 class="section-title fade-up">Built across four<br>years of doing.</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">🔬</div>
+      <div class="skill-card-title">Research Methods</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Literature Review</span>
+        <span class="skill-tag">Systematic Analysis</span>
+        <span class="skill-tag">IRB Protocols</span>
+        <span class="skill-tag">CITI Certification</span>
+        <span class="skill-tag">Dry Lab Research</span>
+        <span class="skill-tag">Survey Design</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-title">Data & Analysis</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Statistical Analysis</span>
+        <span class="skill-tag">Data Organization</span>
+        <span class="skill-tag">t-tests & p-values</span>
+        <span class="skill-tag">Unpaired Analysis</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">✍️</div>
+      <div class="skill-card-title">Communication</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scientific Writing</span>
+        <span class="skill-tag">Poster Design</span>
+        <span class="skill-tag">Oral Presentations</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Annotation</span>
+        <span class="skill-tag">Google Suite</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-title">Subject Areas</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Anxiety Disorders</span>
+        <span class="skill-tag">Cognitive Behavioral Therapy</span>
+        <span class="skill-tag">Oncology</span>
+        <span class="skill-tag">Nutritional Science</span>
+        <span class="skill-tag">Pediatric Psychology</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">🏥</div>
+      <div class="skill-card-title">Clinical Knowledge</div>
+      <div class="skill-tags">
+        <span class="skill-tag">GCP Certified</span>
+        <span class="skill-tag">COI Certified</span>
+        <span class="skill-tag">Biomedical Research</span>
+        <span class="skill-tag">CITI Courses</span>
+        <span class="skill-tag">Patient Surveys</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-card-icon">🌍</div>
+      <div class="skill-card-title">Languages & Other</div>
+      <div class="skill-tags">
+        <span class="skill-tag">English (Native)</span>
+        <span class="skill-tag">French (Year 4)</span>
+        <span class="skill-tag">Stage Management</span>
+        <span class="skill-tag">Peer Mentorship</span>
+        <span class="skill-tag">Tutoring</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-up">Experience</p>
+  <h2 class="section-title fade-up">Where research<br>meets real life.</h2>
+  <div class="exp-list">
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">2024–2025</div>
+      <div>
+        <div class="exp-role">Research Trainee — Dry Lab Intern</div>
+        <div class="exp-org">Moffitt Cancer Center · Tampa, FL</div>
+        <ul class="exp-bullets">
+          <li>Pending publication: MONITOR dietary intervention study in pancreatic cancer patients</li>
+          <li>Attended lab meetings with postdoctoral researchers and senior Moffitt Board members</li>
+          <li>Used Excel to organize complex data and perform statistical analyses</li>
+          <li>Worked 200+ hours producing a refined research paper, poster, and presentation</li>
+          <li>Also authored a paper on temporal changes in anxiety in breast cancer patients undergoing HEC</li>
+          <li>Certified in COI, Biomedical Research, and Good Clinical Practice (CITI)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">2022–Present</div>
+      <div>
+        <div class="exp-role">Science Research Program Member</div>
+        <div class="exp-org">Pelham Memorial High School</div>
+        <ul class="exp-bullets">
+          <li>Curated and annotated extensive literature reviews across multiple research topics</li>
+          <li>Presented at Pelham Science Research Symposium (2023–Present) and Somers Science Fair</li>
+          <li>1st Place, Behavioral Science (2023); WESEF 2026 Presenter; Regeneron STS 2025 Applicant</li>
+          <li>Senior Symposium Presenter 2026</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">2023–Present</div>
+      <div>
+        <div class="exp-role">Head Stage Manager</div>
+        <div class="exp-org">Pelham Children's Theater (Nonprofit Volunteer)</div>
+        <ul class="exp-bullets">
+          <li>Volunteers 4+ hours per week organizing schedule, staff, and social media</li>
+          <li>Calls the show as head runner; supervises backstage crew and wings</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-period">Ongoing</div>
+      <div>
+        <div class="exp-role">Tutor — Geometry & Elementary Math</div>
+        <div class="exp-org">Self-Employed · Pelham, NY</div>
+        <ul class="exp-bullets">
+          <li>Tutors several geometry students who have seen measurable grade improvements</li>
+          <li>Teaches Perennial Math to 4th and 6th graders, 2 hours weekly</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's connect</p>
+  <h2 class="section-title">Reach out.</h2>
+  <p class="contact-sub">
+    Incoming UVA Human Biology student, science researcher, and aspiring physician. Open to research opportunities, mentorship, and collaboration.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:ellastephens2008@gmail.com" class="contact-link primary">ellastephens2008@gmail.com</a>
+    <a href="tel:9176486065" class="contact-link">(917) 648-6065</a>
+    <a href="#projects" class="contact-link">View Research</a>
+  </div>
+</section>
+
+<footer>© 2026 Ella Stephens · Pelham, NY</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Evidence toggle
+  document.querySelectorAll('.evidence-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.nextElementSibling;
+      const isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.querySelector('.toggle-text').textContent = isOpen ? 'View Research Evidence' : 'Hide Evidence';
+    });
+  });
+</script>
+</body>
+</html>
